@@ -1,0 +1,52 @@
+/* variables.css — single source of truth for all design tokens */
+:root {
+  /* ── Palette ─────────────────────────────────────── */
+  --bg:         #F4EFE6;   /* paper off-white */
+  --bg-alt:     #EDE8DF;   /* slightly darker paper, for cards */
+  --ink:        #1A1A17;   /* near-black */
+  --ink-mid:    #8A8474;   /* warm mid-grey, secondary text */
+  --ink-faint:  #C4BFB5;   /* very faint, decorative lines */
+  --red:        #C44B3A;   /* dusty red accent */
+  --cyan:       #5BA4CF;   /* muted cyan accent */
+  --yellow:     #D9B84A;   /* faded gold/yellow accent */
+
+  /* Status colours */
+  --status-spark:       var(--yellow);
+  --status-parked:      var(--ink-mid);
+  --status-growing:     var(--cyan);
+  --status-prototyping: var(--red);
+  --status-paused:      var(--ink-faint);
+  --status-archived:    var(--ink-mid);
+  --status-complete:    var(--ink);
+
+  /* ── Typography ──────────────────────────────────── */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-mono:    'Space Mono', 'IBM Plex Mono', 'Courier New', monospace;
+  --font-body:    'Inter', 'DM Sans', system-ui, sans-serif;
+
+  /* ── Spacing scale ───────────────────────────────── */
+  --s1:  4px;
+  --s2:  8px;
+  --s3:  12px;
+  --s4:  16px;
+  --s5:  24px;
+  --s6:  32px;
+  --s7:  48px;
+  --s8:  64px;
+  --s9:  96px;
+  --s10: 128px;
+
+  /* ── Layout ──────────────────────────────────────── */
+  --max-width: 1280px;
+  --gutter:    var(--s5);
+
+  /* ── Borders ─────────────────────────────────────── */
+  --border:       1px solid var(--ink);
+  --border-faint: 1px solid var(--ink-faint);
+
+  /* ── Transitions ─────────────────────────────────── */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --t-fast: 120ms var(--ease);
+  --t-mid:  240ms var(--ease);
+  --t-slow: 400ms var(--ease);
+}

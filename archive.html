@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive — Iteration Lot</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/textures.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .archive-hero {
+      padding: var(--s7) 0 var(--s6);
+      border-bottom: var(--border);
+    }
+
+    .archive-hero__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-mid);
+      margin-bottom: var(--s3);
+    }
+
+    .archive-hero__title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .filter-section {
+      padding: var(--s5) 0;
+      border-bottom: var(--border-faint);
+      margin-bottom: var(--s6);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s2);
+      align-items: center;
+      margin-bottom: var(--s3);
+    }
+
+    .filter-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .results-count {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+      padding: var(--s3) 0;
+    }
+
+    .results-count span {
+      color: var(--ink);
+    }
+
+    /* Random fragment button */
+    .random-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s2);
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bg);
+      background: var(--ink);
+      padding: var(--s2) var(--s4);
+      border: var(--border);
+      transition: background var(--t-fast), color var(--t-fast);
+      cursor: pointer;
+    }
+
+    .random-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .random-btn::before {
+      content: '◈';
+      font-size: 0.625rem;
+    }
+
+    .archive-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--s4);
+      margin-bottom: var(--s5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__logo">
+          Iteration<span>/</span>Lot
+        </a>
+        <nav class="site-nav">
+          <a href="index.html">Home</a>
+          <a href="archive.html" class="active">Archive</a>
+          <a href="archive.html?filter=source">Sources</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── ARCHIVE HERO ───────────────────────────────────── -->
+  <section class="archive-hero">
+    <div class="container">
+      <p class="archive-hero__eyebrow">// Idea archive · all fragments</p>
+      <h1 class="archive-hero__title">The Lot</h1>
+    </div>
+  </section>
+
+  <!-- ── MAIN ───────────────────────────────────────────── -->
+  <main>
+    <div class="container">
+
+      <!-- Filter section -->
+      <div class="filter-section">
+
+        <div class="filter-row">
+          <span class="filter-bar__label">Status</span>
+          <button class="filter-btn active" data-filter-type="status" data-filter-value="all">All</button>
+          <button class="filter-btn" data-filter-type="status" data-filter-value="spark">Spark</button>
+          <button class="filter-btn" data-filter-type="status" data-filter-value="parked">Parked</button>
+          <button class="filter-btn" data-filter-type="status" data-filter-value="growing">Growing</button>
+          <button class="filter-btn" data-filter-type="status" data-filter-value="prototyping">Prototyping</button>
+          <button class="filter-btn" data-filter-type="status" data-filter-value="paused">Paused</button>
+          <button class="filter-btn" data-filter-type="status" data-filter-value="archived">Archived</button>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-bar__label">Category</span>
+          <button class="filter-btn active" data-filter-type="category" data-filter-value="all">All</button>
+          <button class="filter-btn" data-filter-type="category" data-filter-value="web">Web</button>
+          <button class="filter-btn" data-filter-type="category" data-filter-value="device">Device</button>
+          <button class="filter-btn" data-filter-type="category" data-filter-value="visual-system">Visual System</button>
+          <button class="filter-btn" data-filter-type="category" data-filter-value="worldbuilding">Worldbuilding</button>
+          <button class="filter-btn" data-filter-type="category" data-filter-value="experiment">Experiment</button>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <div class="archive-controls">
+        <p class="results-count" id="results-count">
+          Showing <span id="count-number">—</span> fragments
+        </p>
+        <button class="random-btn" id="random-btn">Open a random fragment</button>
+      </div>
+
+      <!-- Ideas grid -->
+      <div class="card-grid" id="archive-grid">
+        <div class="loading-state">indexing fragments...</div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <p class="t-mono t-faint" id="footer-count">// — ideas parked</p>
+        <p class="t-mono t-faint">Iteration Lot · personal archive</p>
+        <p class="t-mono t-faint flicker" id="footer-date">—</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    (async () => {
+      const ideas = await loadIdeas();
+      const gridEl = document.getElementById('archive-grid');
+      const countEl = document.getElementById('count-number');
+
+      // Footer
+      document.getElementById('footer-count').textContent =
+        `// ${ideas.length} ideas parked`;
+      document.getElementById('footer-date').textContent =
+        new Date().toISOString().slice(0,10);
+
+      // Initial render
+      renderGrid(ideas, gridEl, countEl);
+
+      // Filters
+      initFilters(ideas, gridEl, countEl);
+
+      // Random fragment
+      document.getElementById('random-btn').addEventListener('click', () => {
+        const visible = ideas.filter(i => {
+          const card = gridEl.querySelector(`[data-id="${i.id}"]`);
+          return card && card.style.display !== 'none';
+        });
+        if (!visible.length) return;
+        const pick = visible[Math.floor(Math.random() * visible.length)];
+        window.location.href = `idea.html?id=${pick.slug}`;
+      });
+
+      // Check for URL filter param
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('filter')) {
+        const btn = document.querySelector(`[data-filter-value="${params.get('filter')}"]`);
+        if (btn) btn.click();
+      }
+
+      initInteractions();
+    })();
+  </script>
+</body>
+</html>

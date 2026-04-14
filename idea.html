@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idea — Iteration Lot</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/textures.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Idea page sub-header bar */
+    .idea-topbar {
+      padding: var(--s4) 0;
+      border-bottom: var(--border-faint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s4);
+    }
+
+    .idea-topbar__breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-mid);
+      display: flex;
+      align-items: center;
+      gap: var(--s2);
+    }
+
+    .idea-topbar__breadcrumb a {
+      transition: color var(--t-fast);
+    }
+
+    .idea-topbar__breadcrumb a:hover {
+      color: var(--ink);
+    }
+
+    .idea-topbar__breadcrumb span {
+      color: var(--ink-faint);
+    }
+
+    /* Origin trail styling */
+    .origin-block {
+      padding: var(--s5);
+      border: var(--border-faint);
+      background: var(--bg-alt);
+      position: relative;
+    }
+
+    .origin-block::before {
+      content: '// origin';
+      position: absolute;
+      top: -1px;
+      left: var(--s4);
+      transform: translateY(-50%);
+      background: var(--bg);
+      padding: 0 var(--s2);
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+    }
+
+    /* Inspirations list */
+    .inspiration-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s2);
+    }
+
+    .inspiration-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s3);
+      font-size: 0.875rem;
+      color: var(--ink-mid);
+      padding: var(--s3) 0;
+      border-bottom: var(--border-faint);
+    }
+
+    .inspiration-item:last-child {
+      border-bottom: none;
+    }
+
+    .inspiration-item::before {
+      content: '→';
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Next steps */
+    .next-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s2);
+    }
+
+    .next-step {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s3);
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--ink-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      padding: var(--s2) var(--s3);
+      border: var(--border-faint);
+      transition: border-color var(--t-fast);
+    }
+
+    .next-step:hover {
+      border-color: var(--cyan);
+    }
+
+    .next-step::before {
+      content: '□';
+      color: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    /* Why it matters block */
+    .why-block {
+      padding: var(--s5);
+      border-left: 3px solid var(--red);
+      background: var(--bg-alt);
+    }
+
+    .why-block p {
+      font-size: 1rem;
+      line-height: 1.7;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* Page title */
+    .idea-page-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--s4);
+    }
+
+    /* Not-found state */
+    .not-found {
+      padding: var(--s10) 0;
+      text-align: center;
+    }
+
+    .not-found h2 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 3rem;
+      text-transform: uppercase;
+      margin-bottom: var(--s4);
+    }
+
+    .not-found p {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--ink-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Navigation between ideas */
+    .idea-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--s4);
+      padding: var(--s7) 0 var(--s5);
+      border-top: var(--border-faint);
+      margin-top: var(--s7);
+    }
+
+    .idea-nav__link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s1);
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-mid);
+      transition: color var(--t-fast);
+      max-width: 200px;
+    }
+
+    .idea-nav__link:hover {
+      color: var(--ink);
+    }
+
+    .idea-nav__label {
+      color: var(--ink-faint);
+    }
+
+    .idea-nav__title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .idea-nav__link--right {
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__logo">
+          Iteration<span>/</span>Lot
+        </a>
+        <nav class="site-nav">
+          <a href="index.html">Home</a>
+          <a href="archive.html">Archive</a>
+          <a href="archive.html?filter=source">Sources</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ───────────────────────────────────────────── -->
+  <main id="idea-page-main">
+    <div class="container">
+      <div class="loading-state" style="padding: var(--s10) 0">indexing fragments...</div>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <p class="t-mono t-faint" id="footer-count">// — ideas parked</p>
+        <p class="t-mono t-faint">Iteration Lot · personal archive</p>
+        <p class="t-mono t-faint flicker">
+          <span id="footer-date">—</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    (async () => {
+      const ideas = await loadIdeas();
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('id');
+      const main = document.getElementById('idea-page-main');
+
+      // Footer
+      document.getElementById('footer-count').textContent =
+        `// ${ideas.length} ideas parked`;
+      document.getElementById('footer-date').textContent =
+        new Date().toISOString().slice(0,10);
+
+      if (!slug) {
+        main.innerHTML = `<div class="container"><div class="not-found">
+          <h2>No fragment specified</h2>
+          <p><a href="archive.html">← Return to the lot</a></p>
+        </div></div>`;
+        return;
+      }
+
+      const idea = ideas.find(i => i.slug === slug || i.id === slug);
+
+      if (!idea) {
+        main.innerHTML = `<div class="container"><div class="not-found">
+          <h2>Fragment not found</h2>
+          <p>This idea may have drifted. <a href="archive.html">← Return to the lot</a></p>
+        </div></div>`;
+        return;
+      }
+
+      // Update page title
+      document.title = `${idea.title} — Iteration Lot`;
+
+      // Related ideas
+      const related = (idea.related_ids || [])
+        .map(id => ideas.find(i => i.id === id || i.slug === id))
+        .filter(Boolean);
+
+      // Prev / Next navigation
+      const idx  = ideas.indexOf(idea);
+      const prev = ideas[idx - 1] || null;
+      const next = ideas[idx + 1] || null;
+
+      main.innerHTML = `
+        <div class="container">
+
+          <!-- Topbar breadcrumb -->
+          <div class="idea-topbar">
+            <div class="idea-topbar__breadcrumb">
+              <a href="archive.html">Archive</a>
+              <span>/</span>
+              <span>${escapeHtml(idea.title)}</span>
+            </div>
+            <a href="archive.html" class="back-link">← back to lot</a>
+          </div>
+
+          <!-- Three-column layout -->
+          <div class="idea-detail">
+
+            <!-- ── LEFT SIDEBAR ─────────────────────────── -->
+            <aside class="idea-sidebar bracketed">
+
+              <h1 class="idea-sidebar__title">${escapeHtml(idea.title)}</h1>
+
+              <div class="idea-sidebar__field">
+                <span class="idea-sidebar__field-label">Status</span>
+                <div>${renderStatusBadge(idea.status)}</div>
+              </div>
+
+              <div class="idea-sidebar__field">
+                <span class="idea-sidebar__field-label">Category</span>
+                <span class="idea-sidebar__field-value">${escapeHtml(idea.category)}</span>
+              </div>
+
+              <div class="idea-sidebar__field">
+                <span class="idea-sidebar__field-label">Tags</span>
+                <div class="tags" style="margin-top:var(--s1)">
+                  ${(idea.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="idea-sidebar__field">
+                <span class="idea-sidebar__field-label">Created</span>
+                <span class="idea-sidebar__field-value">${idea.date_created || '—'}</span>
+              </div>
+
+              <div class="idea-sidebar__field">
+                <span class="idea-sidebar__field-label">Updated</span>
+                <span class="idea-sidebar__field-value">${idea.last_updated || '—'}</span>
+              </div>
+
+              <div class="idea-sidebar__field">
+                <span class="idea-sidebar__field-label">Versions</span>
+                <span class="idea-sidebar__field-value">${idea.versions ? idea.versions.length : 0}</span>
+              </div>
+
+            </aside>
+
+            <!-- ── MAIN CONTENT ─────────────────────────── -->
+            <div class="idea-main">
+
+              <!-- Media placeholder -->
+              <div class="idea-media dot-grid">
+                <span class="idea-media__placeholder">// no media attached yet</span>
+              </div>
+
+              <!-- Summary -->
+              <div class="idea-section">
+                <p class="idea-section__label">// Core idea</p>
+                <p class="t-body">${escapeHtml(idea.summary)}</p>
+              </div>
+
+              <!-- Why it matters -->
+              ${idea.why_it_matters ? `
+              <div class="idea-section">
+                <p class="idea-section__label">// Why it matters</p>
+                <div class="why-block">
+                  <p>${escapeHtml(idea.why_it_matters)}</p>
+                </div>
+              </div>` : ''}
+
+              <!-- Origin trail -->
+              ${idea.origin ? `
+              <div class="idea-section">
+                <p class="idea-section__label">// Origin trail</p>
+                <div class="origin-block">
+                  <p class="t-body">${escapeHtml(idea.origin)}</p>
+                </div>
+              </div>` : ''}
+
+              <!-- Inspirations -->
+              ${idea.inspirations && idea.inspirations.length ? `
+              <div class="idea-section">
+                <p class="idea-section__label">// Reference wall</p>
+                <div class="inspiration-list">
+                  ${idea.inspirations.map(ins =>
+                    `<div class="inspiration-item">${escapeHtml(ins)}</div>`
+                  ).join('')}
+                </div>
+              </div>` : ''}
+
+              <!-- Evolution / version log -->
+              ${idea.versions && idea.versions.length ? `
+              <div class="idea-section">
+                <p class="idea-section__label">// Evolution log</p>
+                <div class="version-log">
+                  ${idea.versions.map(v => `
+                    <div class="version-item">
+                      <span class="version-item__tag">${escapeHtml(v.v)}</span>
+                      <span class="version-item__note">${escapeHtml(v.note)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>` : ''}
+
+              <!-- Personal note -->
+              ${idea.notes ? `
+              <div class="idea-section">
+                <p class="idea-section__label">// Note to future self</p>
+                <p class="t-body t-mid" style="font-style:italic">"${escapeHtml(idea.notes)}"</p>
+              </div>` : ''}
+
+            </div>
+
+            <!-- ── RIGHT PANEL ──────────────────────────── -->
+            <aside class="idea-panel">
+
+              <!-- Related ideas -->
+              ${related.length ? `
+              <div class="panel-block">
+                <p class="panel-block__label">Related fragments</p>
+                <div class="panel-block__list">
+                  ${related.map(r => `
+                    <a href="idea.html?id=${r.slug}" class="related-card">
+                      <div class="related-card__title">${escapeHtml(r.title)}</div>
+                      <div class="related-card__summary">${escapeHtml(r.summary.slice(0, 60))}…</div>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>` : ''}
+
+              <!-- Next steps -->
+              ${idea.next_steps && idea.next_steps.length ? `
+              <div class="panel-block">
+                <p class="panel-block__label">Next actions</p>
+                <div class="next-steps-list">
+                  ${idea.next_steps.map(s =>
+                    `<div class="next-step">${escapeHtml(s)}</div>`
+                  ).join('')}
+                </div>
+              </div>` : ''}
+
+              <!-- Personal note (compact in panel) -->
+              ${idea.notes ? `
+              <div class="panel-block">
+                <p class="panel-block__label">Quick note</p>
+                <p class="panel-block__note">${escapeHtml(idea.notes)}</p>
+              </div>` : ''}
+
+            </aside>
+
+          </div><!-- /idea-detail -->
+
+          <!-- ── IDEA NAVIGATION ────────────────────────── -->
+          <div class="idea-nav">
+            ${prev ? `
+              <a href="idea.html?id=${prev.slug}" class="idea-nav__link">
+                <span class="idea-nav__label">← Previous</span>
+                <span class="idea-nav__title">${escapeHtml(prev.title)}</span>
+              </a>` : '<span></span>'}
+            ${next ? `
+              <a href="idea.html?id=${next.slug}" class="idea-nav__link idea-nav__link--right">
+                <span class="idea-nav__label">Next →</span>
+                <span class="idea-nav__title">${escapeHtml(next.title)}</span>
+              </a>` : '<span></span>'}
+          </div>
+
+        </div><!-- /container -->
+      `;
+
+      initInteractions();
+    })();
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

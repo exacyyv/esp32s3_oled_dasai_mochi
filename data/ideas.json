@@ -1,0 +1,269 @@
+[
+  {
+    "id": "pokemon-os",
+    "title": "Pokédex OS",
+    "slug": "pokemon-os",
+    "summary": "A nostalgic OS-style portfolio disguised as a playable console interface. Each project is an unlockable app on a retro handheld device.",
+    "status": "prototyping",
+    "category": "web",
+    "tags": ["interface", "nostalgia", "game-ui", "portfolio"],
+    "date_created": "2024-11-01",
+    "last_updated": "2025-03-14",
+    "origin": "Love of Pokémon UI and old handheld systems. Wanted a portfolio that felt like play rather than a résumé.",
+    "why_it_matters": "Makes a portfolio feel like an experience. You're not browsing projects — you're inside a world.",
+    "inspirations": [
+      "Nintendo Switch home screen",
+      "Pokémon FireRed aesthetics",
+      "Terminal interfaces",
+      "Pixel UI design kits"
+    ],
+    "versions": [
+      { "v": "v0", "note": "Generic interactive portfolio idea — nothing specific yet." },
+      { "v": "v1", "note": "Switch UI shell. Tile layout, snap navigation, project cards as tiles." },
+      { "v": "v2", "note": "Reframed as Pokédex. Projects become Pokémon entries. Data panels, sprite slots." },
+      { "v": "v3", "note": "Terminal + battle app hybrid. Boot sequence, scanlines, project = app to launch." }
+    ],
+    "related_ids": ["trainer-card", "desktop-creature", "iteration-lot"],
+    "media": [],
+    "notes": "The boot sequence has to feel real — slow, deliberate, with that pixel startup sound in your head even if there's no audio.",
+    "next_steps": [
+      "Define app architecture and routing",
+      "Polish navigation logic between apps",
+      "Connect projects as unlockable entries"
+    ],
+    "featured": true
+  },
+  {
+    "id": "trainer-card",
+    "title": "Trainer Card Generator",
+    "slug": "trainer-card",
+    "summary": "A tool that generates a personal Pokémon trainer card from your GitHub profile, tech stack, and chosen starter.",
+    "status": "spark",
+    "category": "web",
+    "tags": ["generator", "nostalgia", "game-ui", "tool"],
+    "date_created": "2024-12-03",
+    "last_updated": "2024-12-03",
+    "origin": "Spin-off thought while planning Pokédex OS. What if the 'about me' page was literally a trainer card?",
+    "why_it_matters": "Instantly communicates personality, skills, and projects in a format people emotionally recognise.",
+    "inspirations": [
+      "Pokémon trainer card format",
+      "GitHub profile readme generators",
+      "Old-school ID card aesthetics"
+    ],
+    "versions": [
+      { "v": "v0", "note": "Initial spark — trainer card as an about page." },
+      { "v": "v1", "note": "Expanded to generator tool. Input your data, output a card image." }
+    ],
+    "related_ids": ["pokemon-os", "desktop-creature"],
+    "media": [],
+    "notes": "Badge slots could represent completed projects. Starter could be chosen based on your primary language.",
+    "next_steps": [
+      "Sketch the card layout",
+      "Pick data inputs (GitHub, manual form?)",
+      "Decide: static generator or dynamic API?"
+    ],
+    "featured": false
+  },
+  {
+    "id": "desktop-creature",
+    "title": "Desktop Companion Creature",
+    "slug": "desktop-creature",
+    "summary": "A small pixel creature that lives on your desktop, reacts to system events, and has moods. Tamagotchi meets system monitor.",
+    "status": "parked",
+    "category": "device",
+    "tags": ["pixel", "creature", "ambient", "hardware"],
+    "date_created": "2024-09-15",
+    "last_updated": "2025-01-07",
+    "origin": "Started from an ESP32 OLED experiment. The display was small, so the character had to be tiny — and that constraint made it charming.",
+    "why_it_matters": "Software usually demands attention. This gives back something quiet — a presence rather than an interface.",
+    "inspirations": [
+      "Tamagotchi",
+      "Neopets",
+      "Ambient computing",
+      "OLED display experiments",
+      "Shimeji desktop pets"
+    ],
+    "versions": [
+      { "v": "v0", "note": "Physical device concept — ESP32 + OLED on desk." },
+      { "v": "v1", "note": "Software version for desktop. Overlaid window, always on top." },
+      { "v": "v2", "note": "Added mood system. Creature reacts to CPU usage, time of day, inactivity." },
+      { "v": "v3", "note": "Web version — lives in a browser tab, syncs to Pomodoro timer." }
+    ],
+    "related_ids": ["pokemon-os", "trainer-card"],
+    "media": [],
+    "notes": "The name matters. It should feel like you named it yourself. Maybe it has a procedural name on first launch.",
+    "next_steps": [
+      "Pick one platform to prototype on first",
+      "Design 3–5 idle animations",
+      "Define mood states and triggers"
+    ],
+    "featured": true
+  },
+  {
+    "id": "iteration-lot",
+    "title": "Iteration Lot",
+    "slug": "iteration-lot",
+    "summary": "This website. A personal archive of ideas, source trails, and mutations. Where unfinished thoughts get parked beautifully.",
+    "status": "prototyping",
+    "category": "web",
+    "tags": ["archive", "meta", "tool", "personal"],
+    "date_created": "2025-01-20",
+    "last_updated": "2025-04-13",
+    "origin": "Frustration with linear note-taking apps that don't show how ideas evolve, connect, or die. Needed something that shows the ecology of thinking.",
+    "why_it_matters": "Ideas don't arrive complete. This site validates that. It makes the process visible — not just the outcome.",
+    "inspirations": [
+      "Are.na",
+      "Notion but weirder",
+      "Old research boards",
+      "Retro OS interfaces",
+      "Diagrammatic zines"
+    ],
+    "versions": [
+      { "v": "v0", "note": "Notion database. Functional but visually dead." },
+      { "v": "v1", "note": "Custom website concept. Archive + detail pages. Very clean." },
+      { "v": "v2", "note": "Added origin trails and version logs. Became something personal." },
+      { "v": "v3", "note": "Moodboard-driven redesign. Paper texture, schematic aesthetic, monospace labels." }
+    ],
+    "related_ids": ["signal-map", "fragment-clock"],
+    "media": [],
+    "notes": "This site should feel like it was made by someone who thinks in systems. Not a portfolio. Not a blog. Something else.",
+    "next_steps": [
+      "Finish MVP build",
+      "Add filtering on archive page",
+      "Design the constellation view for v2"
+    ],
+    "featured": true
+  },
+  {
+    "id": "signal-map",
+    "title": "Signal Map",
+    "slug": "signal-map",
+    "summary": "An interactive map of personal influences — music, games, places, people — visualised as a signal network rather than a list.",
+    "status": "spark",
+    "category": "visual-system",
+    "tags": ["map", "network", "identity", "interactive"],
+    "date_created": "2025-02-10",
+    "last_updated": "2025-02-10",
+    "origin": "Tried to explain to someone why a particular song mattered to me. The explanation was a web, not a sentence. Wanted to make that web visible.",
+    "why_it_matters": "Personality is a network. This makes it navigable.",
+    "inspirations": [
+      "Music Genome Project",
+      "Wikipedia rabbit holes",
+      "Galaxy maps",
+      "Brain mapping diagrams"
+    ],
+    "versions": [
+      { "v": "v0", "note": "Initial idea — static diagram as a poster." },
+      { "v": "v1", "note": "Interactive version. Nodes expand on click, reveal connections." }
+    ],
+    "related_ids": ["iteration-lot", "fragment-clock"],
+    "media": [],
+    "notes": "This might be a section of Iteration Lot rather than a standalone site. Or both.",
+    "next_steps": [
+      "Sketch the node system",
+      "Choose a graph library (D3 or hand-rolled?)",
+      "Define categories of influence"
+    ],
+    "featured": false
+  },
+  {
+    "id": "fragment-clock",
+    "title": "Fragment Clock",
+    "slug": "fragment-clock",
+    "summary": "A clock that shows time as emotional fragments rather than numbers. Morning = emergence. 3am = signal drift. Each hour has a texture.",
+    "status": "growing",
+    "category": "experiment",
+    "tags": ["time", "ambient", "visual", "generative"],
+    "date_created": "2025-03-01",
+    "last_updated": "2025-04-02",
+    "origin": "Woke up at 3am and felt like time had a texture. Not '3:07am' — something else. Wanted to make a clock that captured that.",
+    "why_it_matters": "Functional but poetic. A clock you'd actually want to look at.",
+    "inspirations": [
+      "Brian Eno's ambient music",
+      "Generative art clocks",
+      "Emotional states as visual systems",
+      "No-UI design"
+    ],
+    "versions": [
+      { "v": "v0", "note": "Text-based. Each hour mapped to a mood word." },
+      { "v": "v1", "note": "Visual. Color and pattern shift based on time of day." },
+      { "v": "v2", "note": "Added generative noise layer. No two minutes look exactly alike." }
+    ],
+    "related_ids": ["signal-map", "desktop-creature"],
+    "media": [],
+    "notes": "3am should look different from 3pm. Not just darker — structurally different. More noise, slower drift.",
+    "next_steps": [
+      "Build v1 prototype in canvas",
+      "Map 24 hours to color + pattern pairs",
+      "Test on phone — it should work as a screensaver"
+    ],
+    "featured": false
+  },
+  {
+    "id": "worldbuilding-engine",
+    "title": "Worldbuilding Engine",
+    "slug": "worldbuilding-engine",
+    "summary": "A modular tool for building fictional worlds — geography, factions, language seeds, history timelines — presented as a living document system.",
+    "status": "paused",
+    "category": "worldbuilding",
+    "tags": ["worldbuilding", "fiction", "tool", "system"],
+    "date_created": "2024-07-12",
+    "last_updated": "2024-10-30",
+    "origin": "Kept losing world notes across different notebooks and apps. Wanted a single system that felt as rich as the worlds it was documenting.",
+    "why_it_matters": "Every interesting story lives in a world. Tools shape what worlds are possible.",
+    "inspirations": [
+      "Tolkien's appendices",
+      "Notion worldbuilding templates",
+      "Old RPG rulebooks",
+      "Hexcrawl mapping"
+    ],
+    "versions": [
+      { "v": "v0", "note": "Notion template. Too flat, no relationships." },
+      { "v": "v1", "note": "Custom data schema. Entities with types and connections." },
+      { "v": "v2", "note": "Visual map layer added. Drag geography onto a canvas." },
+      { "v": "v3", "note": "Paused. Too large to build solo. Needs scoping down." }
+    ],
+    "related_ids": ["signal-map", "fragment-clock"],
+    "media": [],
+    "notes": "This needs to be scoped to one world first. Build the engine for a specific world, then generalise.",
+    "next_steps": [
+      "Pick one world to pilot on",
+      "Define minimum entity types",
+      "Decide: local-first or cloud sync?"
+    ],
+    "featured": false
+  },
+  {
+    "id": "quiet-browser",
+    "title": "Quiet Browser",
+    "slug": "quiet-browser",
+    "summary": "A minimal browser extension that removes friction and noise from the web — no ads, no recommended content, no engagement traps. Just the page.",
+    "status": "archived",
+    "category": "experiment",
+    "tags": ["browser", "focus", "tool", "minimalism"],
+    "date_created": "2024-05-03",
+    "last_updated": "2024-08-14",
+    "origin": "Spent a week tracking every distraction that pulled me away from what I actually opened a tab to do. The list was overwhelming.",
+    "why_it_matters": "Attention is finite. This makes the web slower in a good way.",
+    "inspirations": [
+      "uBlock Origin philosophy",
+      "Distraction-free writing apps",
+      "Intentional computing",
+      "Cal Newport's writing"
+    ],
+    "versions": [
+      { "v": "v0", "note": "CSS injection approach. Brutal but effective." },
+      { "v": "v1", "note": "Extension with per-site rules. Blocklist for recommended content selectors." },
+      { "v": "v2", "note": "Added focus mode toggle. One click to go quiet." },
+      { "v": "archived", "note": "Works well enough. Shelved because similar tools already exist." }
+    ],
+    "related_ids": ["desktop-creature", "fragment-clock"],
+    "media": [],
+    "notes": "It worked. Archived it because I use it daily and it doesn't need more work — not because it failed.",
+    "next_steps": [
+      "Publish to Chrome Web Store if revisited",
+      "Add a focus session timer overlay"
+    ],
+    "featured": false
+  }
+]

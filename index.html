@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iteration Lot</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/textures.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Page-specific overrides */
+    .hero {
+      background-image: radial-gradient(circle, var(--ink-faint) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Featured strip */
+    .featured-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s5);
+    }
+
+    @media (max-width: 768px) {
+      .featured-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Legend section */
+    .legend-section {
+      padding: var(--s7) 0;
+      border-bottom: var(--border-faint);
+    }
+
+    .legend-header {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      margin-bottom: var(--s4);
+    }
+
+    /* Quick stats bar */
+    .stats-bar {
+      display: flex;
+      gap: var(--s6);
+      flex-wrap: wrap;
+      padding: var(--s5) 0;
+      border-bottom: var(--border-faint);
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s1);
+    }
+
+    .stat__number {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .stat__label {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-mid);
+    }
+
+    /* Marquee-style accent strip */
+    .accent-strip {
+      border-top: var(--border);
+      border-bottom: var(--border);
+      overflow: hidden;
+      padding: var(--s2) 0;
+      margin: var(--s7) 0 0;
+      white-space: nowrap;
+      background: var(--ink);
+    }
+
+    .accent-strip__inner {
+      display: inline-flex;
+      gap: var(--s6);
+      animation: marquee 30s linear infinite;
+    }
+
+    .accent-strip__item {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--bg);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .accent-strip__item--accent {
+      color: var(--yellow);
+      opacity: 1;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__logo">
+          Iteration<span>/</span>Lot
+        </a>
+        <nav class="site-nav">
+          <a href="index.html" class="active">Home</a>
+          <a href="archive.html">Archive</a>
+          <a href="archive.html?filter=source">Sources</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section class="hero dot-grid">
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__eyebrow typein">// Personal archive · Active lot</p>
+        <h1 class="hero__title typein typein--delay-1">Iteration<br>Lot</h1>
+        <p class="hero__subtitle typein typein--delay-2">
+          A personal parking lot for unfinished ideas,<br>
+          source trails, and strange little systems.
+        </p>
+      </div>
+      <p class="hero__coords typein typein--delay-3">
+        04.13.2025 · Fragment Index v0.1
+      </p>
+    </div>
+  </section>
+
+  <!-- ── ACCENT STRIP ───────────────────────────────────── -->
+  <div class="accent-strip">
+    <div class="accent-strip__inner">
+      <span class="accent-strip__item">spark</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">iteration</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">prototype</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">origin trail</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">version log</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">fragment</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">parked</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">mutation</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">reference</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">signal</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <!-- duplicate for seamless loop -->
+      <span class="accent-strip__item">spark</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">iteration</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">prototype</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">origin trail</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">version log</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">fragment</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">parked</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">mutation</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">reference</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+      <span class="accent-strip__item">signal</span>
+      <span class="accent-strip__item accent-strip__item--accent">·</span>
+    </div>
+  </div>
+
+  <!-- ── MAIN ───────────────────────────────────────────── -->
+  <main>
+    <div class="container">
+
+      <!-- Stats bar (populated by JS) -->
+      <div class="stats-bar" id="stats-bar">
+        <div class="stat">
+          <span class="stat__number" id="stat-total">—</span>
+          <span class="stat__label">Ideas parked</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" id="stat-active">—</span>
+          <span class="stat__label">Active</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" id="stat-sparks">—</span>
+          <span class="stat__label">Sparks</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" id="stat-archived">—</span>
+          <span class="stat__label">Archived</span>
+        </div>
+      </div>
+
+      <!-- Featured ideas -->
+      <div class="section-header">
+        <h2 class="section-header__title">Currently active</h2>
+        <a href="archive.html" class="section-header__link">View full archive →</a>
+      </div>
+
+      <div class="featured-strip" id="featured-strip">
+        <div class="loading-state">indexing fragments...</div>
+      </div>
+
+      <!-- System legend -->
+      <div class="legend-section">
+        <p class="legend-header">// System legend · status symbols</p>
+        <div class="legend">
+          <div class="legend__item">
+            <span class="legend__symbol" style="color:var(--yellow)">·</span>
+            <span>spark — initial idea, unformed</span>
+          </div>
+          <div class="legend__item">
+            <span class="legend__symbol" style="color:var(--ink-mid)">—</span>
+            <span>parked — held, not forgotten</span>
+          </div>
+          <div class="legend__item">
+            <span class="legend__symbol" style="color:var(--cyan)">○</span>
+            <span>growing — actively developing</span>
+          </div>
+          <div class="legend__item">
+            <span class="legend__symbol" style="color:var(--red)">□</span>
+            <span>prototyping — being built</span>
+          </div>
+          <div class="legend__item">
+            <span class="legend__symbol" style="color:var(--ink-faint)">△</span>
+            <span>paused — abandoned branch</span>
+          </div>
+          <div class="legend__item">
+            <span class="legend__symbol" style="color:var(--ink-mid)">◇</span>
+            <span>archived — complete or shelved</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- All ideas preview (smaller cards) -->
+      <div class="section-header">
+        <h2 class="section-header__title">All fragments</h2>
+        <a href="archive.html" class="section-header__link">Filter + sort →</a>
+      </div>
+
+      <div class="card-grid" id="all-ideas-grid">
+        <div class="loading-state">indexing fragments...</div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <p class="t-mono t-faint" id="footer-count">// — ideas parked</p>
+        <p class="t-mono t-faint">Iteration Lot · personal archive</p>
+        <p class="t-mono t-faint flicker" id="footer-date">—</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    (async () => {
+      const ideas = await loadIdeas();
+
+      // Stats
+      const active = ideas.filter(i => ['prototyping','growing'].includes(i.status));
+      const sparks  = ideas.filter(i => i.status === 'spark');
+      const archived = ideas.filter(i => ['archived','complete-ish'].includes(i.status));
+      document.getElementById('stat-total').textContent    = ideas.length;
+      document.getElementById('stat-active').textContent   = active.length;
+      document.getElementById('stat-sparks').textContent   = sparks.length;
+      document.getElementById('stat-archived').textContent = archived.length;
+
+      // Featured strip (ideas with featured: true)
+      const featured = ideas.filter(i => i.featured);
+      const featuredEl = document.getElementById('featured-strip');
+      featuredEl.innerHTML = '';
+      featured.forEach(idea => {
+        featuredEl.appendChild(renderCard(idea));
+      });
+
+      // All ideas grid (compact)
+      const gridEl = document.getElementById('all-ideas-grid');
+      gridEl.innerHTML = '';
+      ideas.forEach(idea => {
+        gridEl.appendChild(renderCard(idea));
+      });
+
+      // Footer
+      document.getElementById('footer-count').textContent =
+        `// ${ideas.length} ideas parked · ${active.length} active`;
+      document.getElementById('footer-date').textContent =
+        new Date().toISOString().slice(0,10);
+
+      initInteractions();
+    })();
+  </script>
+</body>
+</html>
